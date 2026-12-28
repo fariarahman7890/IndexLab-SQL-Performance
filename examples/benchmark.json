@@ -1,0 +1,24 @@
+{
+  "rows": 100000,
+  "query_count": 20,
+  "before": {
+    "median_ms": 2.362977,
+    "p95_ms": 3.044982,
+    "measurements": 100
+  },
+  "after": {
+    "median_ms": 0.021953,
+    "p95_ms": 0.031076,
+    "measurements": 100
+  },
+  "plan_before": [
+    "SCAN positions"
+  ],
+  "plan_after": [
+    "SEARCH positions USING INDEX idx_account_day (account_id=? AND trade_day>? AND trade_day<?)"
+  ],
+  "result_equivalence": true,
+  "index_build_ms": 67.693794,
+  "median_speedup": 107.63799936227394,
+  "sqlite_version": "3.55.0"
+}
